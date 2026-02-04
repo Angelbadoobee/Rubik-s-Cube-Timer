@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's Cube Timer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="rubik.png">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="cube-icon">
+                    <div class="cube-face"></div>
+                    <div class="cube-face"></div>
+                    <div class="cube-face"></div>
+                </div>
+                <h1>RUBIK'S CUBE TIMER</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <span class="sun">☀</span>
+                <span class="moon">☾</span>
+            </button>
+        </header>
+
+        <div class="main-content">
+            <div class="scramble-section">
+                <div class="cube-selector">
+                    <button class="cube-btn active" data-cube="2">2x2</button>
+                    <button class="cube-btn" data-cube="3">3x3</button>
+                    <button class="cube-btn" data-cube="4">4x4</button>
+                    <button class="cube-btn" data-cube="5">5x5</button>
+                    <button class="cube-btn" data-cube="6">6x6</button>
+                    <button class="cube-btn" data-cube="7">7x7</button>
+                </div>
+                <div class="scramble-display">
+                    <div class="scramble-text" id="scrambleText">Press "New Scramble" to begin</div>
+                    <button class="new-scramble-btn" id="newScrambleBtn">
+                        <span class="btn-icon">⟳</span>
+                        New Scramble
+                    </button>
+                </div>
+            </div>
+
+            <div class="timer-section">
+                <div class="timer-status" id="timerStatus">Press SPACE to start</div>
+                <div class="timer-display" id="timerDisplay">0:00.000</div>
+                <div class="timer-actions" id="timerActions" style="display: none;">
+                    <button class="action-btn plus-two" id="plusTwoBtn">+2</button>
+                    <button class="action-btn dnf" id="dnfBtn">DNF</button>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="session-header">
+                    <h2>Session Stats</h2>
+                    <div class="session-actions">
+                        <button class="icon-btn" id="saveSessionBtn" title="Save session">
+                            <span>💾</span>
+                        </button>
+                        <button class="icon-btn danger" id="clearSessionBtn" title="Clear all">
+                            <span>🗑</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Best</div>
+                        <div class="stat-value" id="statBest">--</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Worst</div>
+                        <div class="stat-value" id="statWorst">--</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Average</div>
+                        <div class="stat-value" id="statAverage">--</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Median</div>
+                        <div class="stat-value" id="statMedian">--</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Std Dev</div>
+                        <div class="stat-value" id="statStdDev">--</div>
+                    </div>
+                    <div class="stat-item highlight">
+                        <div class="stat-label">Ao5</div>
+                        <div class="stat-value" id="statAo5">--</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Best 3/5</div>
+                        <div class="stat-value" id="statBest3of5">--</div>
+                    </div>
+                    <div class="stat-item highlight">
+                        <div class="stat-label">Ao12</div>
+                        <div class="stat-value" id="statAo12">--</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Best 10/12</div>
+                        <div class="stat-value" id="statBest10of12">--</div>
+                    </div>
+                </div>
+
+                <div class="times-log">
+                    <h3>Solve History</h3>
+                    <div class="times-list" id="timesList">
+                        <div class="no-times">No solves yet. Start timing!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
